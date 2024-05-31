@@ -24,9 +24,12 @@ namespace InventorySystemAPI.Migrations
 
             modelBuilder.Entity("InventorySystemAPI.Models.Contact", b =>
                 {
-                    b.Property<Guid>("ContactId")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("Email")
                         .HasColumnType("nvarchar(450)");
@@ -37,7 +40,10 @@ namespace InventorySystemAPI.Migrations
                     b.Property<string>("LastName")
                         .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("ContactId");
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
 
                     b.HasIndex("Email")
                         .IsUnique()
@@ -48,18 +54,21 @@ namespace InventorySystemAPI.Migrations
 
             modelBuilder.Entity("InventorySystemAPI.Models.Customer", b =>
                 {
-                    b.Property<Guid>("CustomerID")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("City")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<Guid?>("ContactsContactId")
+                    b.Property<Guid?>("ContactsId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Country")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("CustomerName")
                         .HasColumnType("nvarchar(max)");
@@ -73,18 +82,24 @@ namespace InventorySystemAPI.Migrations
                     b.Property<string>("ShippingAddress")
                         .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("CustomerID");
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
 
-                    b.HasIndex("ContactsContactId");
+                    b.HasKey("Id");
+
+                    b.HasIndex("ContactsId");
 
                     b.ToTable("Customers");
                 });
 
             modelBuilder.Entity("InventorySystemAPI.Models.Inventory", b =>
                 {
-                    b.Property<Guid>("InventoryId")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<Guid>("FkProductId")
                         .HasColumnType("uniqueidentifier");
@@ -98,7 +113,10 @@ namespace InventorySystemAPI.Migrations
                     b.Property<int>("QuantityInStock")
                         .HasColumnType("int");
 
-                    b.HasKey("InventoryId");
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
 
                     b.HasIndex("FkProductId")
                         .IsUnique();
@@ -108,11 +126,14 @@ namespace InventorySystemAPI.Migrations
 
             modelBuilder.Entity("InventorySystemAPI.Models.Order", b =>
                 {
-                    b.Property<Guid>("OrderID")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid?>("CustomersCustomerID")
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("CustomersId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid?>("FkCustomerId")
@@ -128,14 +149,17 @@ namespace InventorySystemAPI.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<Guid?>("SuppliersSupplierId")
+                    b.Property<Guid?>("SuppliersId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.HasKey("OrderID");
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
 
-                    b.HasIndex("CustomersCustomerID");
+                    b.HasKey("Id");
 
-                    b.HasIndex("SuppliersSupplierId");
+                    b.HasIndex("CustomersId");
+
+                    b.HasIndex("SuppliersId");
 
                     b.ToTable("Orders", t =>
                         {
@@ -145,9 +169,12 @@ namespace InventorySystemAPI.Migrations
 
             modelBuilder.Entity("InventorySystemAPI.Models.OrderDetail", b =>
                 {
-                    b.Property<Guid>("OrderDetailId")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<Guid>("FkOrderId")
                         .HasColumnType("uniqueidentifier");
@@ -155,7 +182,7 @@ namespace InventorySystemAPI.Migrations
                     b.Property<Guid>("FkProductId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid?>("OrderID")
+                    b.Property<Guid?>("OrderId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<int>("OrderQuantity")
@@ -164,9 +191,12 @@ namespace InventorySystemAPI.Migrations
                     b.Property<Guid?>("ProductId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.HasKey("OrderDetailId");
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
 
-                    b.HasIndex("OrderID");
+                    b.HasKey("Id");
+
+                    b.HasIndex("OrderId");
 
                     b.HasIndex("ProductId");
 
@@ -175,12 +205,15 @@ namespace InventorySystemAPI.Migrations
 
             modelBuilder.Entity("InventorySystemAPI.Models.Product", b =>
                 {
-                    b.Property<Guid>("ProductId")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<decimal>("CostPrice")
                         .HasColumnType("decimal(10,2)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<Guid>("FkProductCategory")
                         .HasColumnType("uniqueidentifier");
@@ -197,7 +230,10 @@ namespace InventorySystemAPI.Migrations
                     b.Property<decimal>("SellPrice")
                         .HasColumnType("decimal(10,2)");
 
-                    b.HasKey("ProductId");
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
 
                     b.HasIndex("ProductCategoriesId");
 
@@ -214,8 +250,14 @@ namespace InventorySystemAPI.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("ProductCategoryName")
                         .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
 
                     b.HasKey("Id");
 
@@ -228,9 +270,12 @@ namespace InventorySystemAPI.Migrations
 
             modelBuilder.Entity("InventorySystemAPI.Models.ProductSupplier", b =>
                 {
-                    b.Property<Guid>("ProductSupplierId")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<Guid>("FkProductId")
                         .HasColumnType("uniqueidentifier");
@@ -244,7 +289,10 @@ namespace InventorySystemAPI.Migrations
                     b.Property<Guid?>("SupplierId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.HasKey("ProductSupplierId");
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
 
                     b.HasIndex("ProductId");
 
@@ -255,12 +303,15 @@ namespace InventorySystemAPI.Migrations
 
             modelBuilder.Entity("InventorySystemAPI.Models.Supplier", b =>
                 {
-                    b.Property<Guid>("SupplierId")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid?>("ContactId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<Guid>("FKContactId")
                         .HasColumnType("uniqueidentifier");
@@ -271,7 +322,10 @@ namespace InventorySystemAPI.Migrations
                     b.Property<string>("SupplierName")
                         .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("SupplierId");
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
 
                     b.HasIndex("ContactId");
 
@@ -282,7 +336,7 @@ namespace InventorySystemAPI.Migrations
                 {
                     b.HasOne("InventorySystemAPI.Models.Contact", "Contacts")
                         .WithMany("Customers")
-                        .HasForeignKey("ContactsContactId");
+                        .HasForeignKey("ContactsId");
 
                     b.Navigation("Contacts");
                 });
@@ -302,11 +356,11 @@ namespace InventorySystemAPI.Migrations
                 {
                     b.HasOne("InventorySystemAPI.Models.Customer", "Customers")
                         .WithMany()
-                        .HasForeignKey("CustomersCustomerID");
+                        .HasForeignKey("CustomersId");
 
                     b.HasOne("InventorySystemAPI.Models.Supplier", "Suppliers")
                         .WithMany()
-                        .HasForeignKey("SuppliersSupplierId");
+                        .HasForeignKey("SuppliersId");
 
                     b.Navigation("Customers");
 
@@ -317,7 +371,7 @@ namespace InventorySystemAPI.Migrations
                 {
                     b.HasOne("InventorySystemAPI.Models.Order", "Order")
                         .WithMany("OrderDetails")
-                        .HasForeignKey("OrderID");
+                        .HasForeignKey("OrderId");
 
                     b.HasOne("InventorySystemAPI.Models.Product", "Product")
                         .WithMany("OrderDetails")
