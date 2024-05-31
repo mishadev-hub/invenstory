@@ -17,10 +17,10 @@ namespace InventorySystemAPI.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "6.0.31")
+                .HasAnnotation("ProductVersion", "8.0.4")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
-            SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder, 1L, 1);
+            SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
             modelBuilder.Entity("InventorySystemAPI.Models.Contact", b =>
                 {
@@ -95,15 +95,13 @@ namespace InventorySystemAPI.Migrations
                     b.Property<int>("MinStockLevel")
                         .HasColumnType("int");
 
-                    b.Property<Guid?>("ProductsProductId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<int>("QuantityInStock")
                         .HasColumnType("int");
 
                     b.HasKey("InventoryId");
 
-                    b.HasIndex("ProductsProductId");
+                    b.HasIndex("FkProductId")
+                        .IsUnique();
 
                     b.ToTable("Inventory");
                 });
@@ -139,9 +137,10 @@ namespace InventorySystemAPI.Migrations
 
                     b.HasIndex("SuppliersSupplierId");
 
-                    b.ToTable("Orders");
-
-                    b.HasCheckConstraint("CHK_Orders_FkCustomerID", "(OrderType = 'Sale' AND FkCustomerID IS NOT NULL AND FkSupplierID IS NULL) OR\r\n                  (OrderType = 'Purchase' AND FkSupplierID IS NOT NULL AND FkCustomerID IS NULL)");
+                    b.ToTable("Orders", t =>
+                        {
+                            t.HasCheckConstraint("CHK_Orders_FkCustomerID", "(OrderType = 'Sale' AND FkCustomerID IS NOT NULL AND FkSupplierID IS NULL) OR\r\n              (OrderType = 'Purchase' AND FkSupplierID IS NOT NULL AND FkCustomerID IS NULL)");
+                        });
                 });
 
             modelBuilder.Entity("InventorySystemAPI.Models.OrderDetail", b =>
@@ -291,8 +290,10 @@ namespace InventorySystemAPI.Migrations
             modelBuilder.Entity("InventorySystemAPI.Models.Inventory", b =>
                 {
                     b.HasOne("InventorySystemAPI.Models.Product", "Products")
-                        .WithMany("Inventories")
-                        .HasForeignKey("ProductsProductId");
+                        .WithOne("Inventory")
+                        .HasForeignKey("InventorySystemAPI.Models.Inventory", "FkProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Products");
                 });
@@ -374,7 +375,7 @@ namespace InventorySystemAPI.Migrations
 
             modelBuilder.Entity("InventorySystemAPI.Models.Product", b =>
                 {
-                    b.Navigation("Inventories");
+                    b.Navigation("Inventory");
 
                     b.Navigation("OrderDetails");
 
